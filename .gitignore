@@ -1,0 +1,9 @@
+# course brief documents (not part of the submission code)
+Assignment-1B*.pdf
+Enterprise_Variants_All_Assignments.pdf
+# training / runtime artefacts
+checkpoints/
+adapters/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc

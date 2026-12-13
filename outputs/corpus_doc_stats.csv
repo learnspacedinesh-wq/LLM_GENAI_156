@@ -1,0 +1,11 @@
+,pages_raw,pages_extracted,after_length,dup_pages,max_containment,after_dedup,final_pages,final_words,dropped_by
+01_GFR_2017,208,204,183,0,0.00 vs -,183.0,183.0,78902.0,
+02_Manual_Procurement_Goods,289,285,267,0,0.04 vs 01_GFR_2017,267.0,266.0,115236.0,
+03_WorldBank_Procurement_Regulations_2025,154,142,131,0,0.01 vs 02_Manual_Procurement_Goods,131.0,131.0,42639.0,
+04_WorldBank_Beginners_Guide_IPF_2023,44,37,33,0,0.13 vs 03_WorldBank_Procurement_Regulations_2025,33.0,33.0,9161.0,
+05_GFR_2017_copy_tripura,208,206,184,75,0.67 vs 01_GFR_2017,,,,dedup (containment 67% in 01_GFR_2017)
+06_GFR_2017_amended_2024,19,19,19,0,0.69 vs 01_GFR_2017,,,,dedup (containment 69% in 01_GFR_2017)
+07_WB_Procurement_Directive_2024,10,10,10,0,0.04 vs 03_WorldBank_Procurement_Regulations_2025,10.0,10.0,3363.0,
+08_UNCITRAL_Model_Law_Public_Procurement_2011,84,82,77,0,0.02 vs 02_Manual_Procurement_Goods,77.0,77.0,27100.0,
+09_UNFPA_Programme_Supplies,70,70,69,0,0.00 vs 02_Manual_Procurement_Goods,69.0,69.0,32623.0,
+10_Manual_Procurement_Consultancy_Other_Services,110,108,104,0,0.16 vs 02_Manual_Procurement_Goods,104.0,103.0,34687.0,

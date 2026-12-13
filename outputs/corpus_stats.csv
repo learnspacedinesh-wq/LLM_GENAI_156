@@ -1,0 +1,6 @@
+stage,documents,pages,words,chars,pages_removed
+0_raw_pdfs,10,1196,,,0
+1_extracted_nonempty,10,1163,434951.0,2811220.0,33
+2_length_filter,10,1077,433262.0,2800386.0,86
+3_deduplication,8,874,344545.0,2243670.0,203
+4_language_filter,8,872,343711.0,2240364.0,2
