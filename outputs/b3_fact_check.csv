@@ -1,4 +1,4 @@
 prompt,key facts,baseline hits,adapter hits,baseline missing,adapter missing,baseline figures not in corpus,adapter figures not in corpus
 P1,2,0,0,"₹25,000 limit, certificate by competent authority","₹25,000 limit, certificate by competent authority",-,-
 P2,4,0,0,"Limited Tender Enquiry, > 3 suppliers, CPPP publication, ₹25 lakh ceiling","Limited Tender Enquiry, > 3 suppliers, CPPP publication, ₹25 lakh ceiling",-,-
-P3,4,0,0,"prior = during/before, post = after, Procurement Plan decides, thresholds","prior = during/before, post = after, Procurement Plan decides, thresholds",-,-
+P3,4,0,1,"prior = during/before, post = after, Procurement Plan decides, thresholds","prior = during/before, Procurement Plan decides, thresholds",-,-

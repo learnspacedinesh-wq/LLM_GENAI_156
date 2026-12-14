@@ -1,4 +1,4 @@
 Configuration,Weights in VRAM (GB),Peak VRAM (GB),Throughput (tok/s),Avg latency / prompt (s),tokens,Cost / 1M tokens (₹) @ ₹12.0/hr,Cost @ T4 ₹3.50/hr,Cost @ A100 ₹12/hr,VRAM vs bf16,Throughput vs bf16
-bfloat16 (Part A baseline),6.95,6.95,77.94,1.86,1451,42.77,12.47,42.77,100%,1.00x
-4-bit NF4 quantized,3.22,3.27,53.43,2.81,1500,62.39,18.2,62.39,47%,0.69x
-4-bit + Speculative Decoding (Step 2),4.14,4.19,55.72,2.69,1500,59.82,17.45,59.82,60%,0.71x
+bfloat16 (Part A baseline),6.95,6.95,71.82,2.02,1451,46.41,13.54,46.41,100%,1.00x
+4-bit NF4 quantized,3.22,3.27,51.45,2.92,1500,64.79,18.9,64.79,47%,0.72x
+4-bit + Speculative Decoding (Step 2),4.14,4.19,53.5,2.8,1500,62.31,18.17,62.31,60%,0.74x

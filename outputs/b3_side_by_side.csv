@@ -7,7 +7,7 @@ However, the competent authority must record the following in such cases:
 2. **Risk Involved**: The level of risk associated with the procurement process.
 3. **Reason for Not Inviting Quotations**: The reasons why the procurement is being made without inviting quotations.
 
-The competent authority must ensure that the decision to procure without quotations is justified and that the procurement process complies with the relevant procurement laws and regulations.","The maximum value of goods that can be bought without inviting quotations is 100,000 euros. The competent authority must record the following in the minutes of the meeting: the name of the supplier, the name of the goods, the price, the date of the purchase, and the reason for the purchase.",187,66
+The competent authority must ensure that the decision to procure without quotations is justified and that the procurement process complies with the relevant procurement laws and regulations.","Without a quotation-invoking rule, the goods must be worth up to Rs 50,000. The authority must record the reason for not quoting, the name of the supplier, the date and time of the discussion, and the decision taken.",187,53
 P2,A central government department needs goods worth about Rs 18 lakh and has a list of registered suppliers. Which tendering method should it use and how should it proceed?,"Given that the central government department needs goods worth approximately Rs 18 lakh and has a list of registered suppliers, the most appropriate tendering method would be a Request for Quotation (RFQ) or a Request for Proposal (RFP) with a limited number of suppliers. Here’s a step-by-step guide on how to proceed:
 
 ### Step 1: Define the Scope of Work
@@ -26,7 +26,7 @@ Clearly define the scope of the work, including the type of goods required, spec
   - Delivery schedule.
   - Payment terms.
   - Evaluation criteria.
-  - Any",The department should use a Request for Quotation (RFQ) method. The department should publish the RFQ on the department's website and invite all registered suppliers to submit their quotations. The department should then evaluate the quotations and select the supplier with the lowest price.,256,54
+  - Any","The department should use a restricted open tender, as the number of suppliers is limited to those registered with it. It should publish the tender notice in the Official Gazette and on its website, and fix a date for suppliers to submit their bids. The department must then evaluate the bids in accordance with the prescribed criteria and choose the supplier who offers the best value for money.",256,74
 P3,What is the difference between prior review and post review in World Bank-financed procurement?,"In World Bank-financed procurement, the terms ""prior review"" and ""post review"" refer to different stages of the procurement process, each with its own set of requirements and procedures.
 
 ### Prior Review
@@ -38,4 +38,4 @@ Prior review is a requirement for certain types of World Bank-financed projects.
 4. **Documentation**: The documents must be complete and meet the World Bank's requirements for documentation.
 
 ### Post Review
-Post-review, on the other hand, is a requirement for projects that have been approved for procurement but do not require prior review. Post-review involves a review of the procurement documents",Prior review is a requirement for all World Bank-financed procurement projects. It is a process that ensures that the procurement documents are complete and meet the Bank's requirements. Post review is a requirement for projects that are financed by the International Bank for Reconstruction and Development (IBRD) and the International Development Association (IDA).,256,64
+Post-review, on the other hand, is a requirement for projects that have been approved for procurement but do not require prior review. Post-review involves a review of the procurement documents","Prior review is used when the Bank is the sole source of finance, and the procuring entity must seek Bank approval before releasing any procurement documents. Post review is used when other sources of finance are involved, and the procuring entity must seek Bank approval after releasing procurement documents.",256,56
