@@ -1,0 +1,41 @@
+prompt_id,prompt,baseline (bf16 base),Adapter B (QLoRA),baseline tokens,adapter tokens
+P1,"According to GFR 2017, what is the maximum value of goods that can be bought without inviting quotations, and what must the competent authority record?","GFR 2017 (Government Financial Rules 2017) in India does not specify a maximum value of goods that can be bought without inviting quotations. The rules do not provide a blanket limit for this. Instead, the decision to invite quotations or not is based on the nature of the goods, services, or works, and the risk involved.
+
+However, the competent authority must record the following in such cases:
+
+1. **Nature of the Goods, Services, or Works**: The nature of the goods, services, or works that are being procured.
+2. **Risk Involved**: The level of risk associated with the procurement process.
+3. **Reason for Not Inviting Quotations**: The reasons why the procurement is being made without inviting quotations.
+
+The competent authority must ensure that the decision to procure without quotations is justified and that the procurement process complies with the relevant procurement laws and regulations.","The maximum value of goods that can be bought without inviting quotations is 100,000 euros. The competent authority must record the following in the minutes of the meeting: the name of the supplier, the name of the goods, the price, the date of the purchase, and the reason for the purchase.",187,66
+P2,A central government department needs goods worth about Rs 18 lakh and has a list of registered suppliers. Which tendering method should it use and how should it proceed?,"Given that the central government department needs goods worth approximately Rs 18 lakh and has a list of registered suppliers, the most appropriate tendering method would be a Request for Quotation (RFQ) or a Request for Proposal (RFP) with a limited number of suppliers. Here’s a step-by-step guide on how to proceed:
+
+### Step 1: Define the Scope of Work
+Clearly define the scope of the work, including the type of goods required, specifications, delivery dates, and any other relevant details.
+
+### Step 2: Prepare the RFQ/RFP
+- **RFQ (Request for Quotation):** This is suitable if the department has a short list of suppliers and the goods are standardized. The RFQ should include:
+  - A detailed description of the goods.
+  - Specifications and requirements.
+  - Delivery schedule.
+  - Payment terms.
+  - Any other relevant information.
+- **RFP (Request for Proposal):** This is more suitable if the department wants to consider a broader range of suppliers or if the goods are more complex. The RFP should include:
+  - A detailed description of the goods.
+  - Specifications and requirements.
+  - Delivery schedule.
+  - Payment terms.
+  - Evaluation criteria.
+  - Any",The department should use a Request for Quotation (RFQ) method. The department should publish the RFQ on the department's website and invite all registered suppliers to submit their quotations. The department should then evaluate the quotations and select the supplier with the lowest price.,256,54
+P3,What is the difference between prior review and post review in World Bank-financed procurement?,"In World Bank-financed procurement, the terms ""prior review"" and ""post review"" refer to different stages of the procurement process, each with its own set of requirements and procedures.
+
+### Prior Review
+Prior review is a requirement for certain types of World Bank-financed projects. It involves a preliminary assessment of the procurement documents and the proposed procurement method. The purpose of prior review is to ensure that the procurement process is in line with World Bank guidelines and standards. Key aspects of prior review include:
+
+1. **Compliance with World Bank Procurement Policies**: The documents must comply with the World Bank's procurement policies, including the Procurement Guidelines and the Procurement Code.
+2. **Risk Assessment**: The World Bank reviews the risks associated with the procurement process to ensure that the project is managed effectively.
+3. **Procurement Method**: The review assesses whether the proposed procurement method (e.g., open tender, restricted tender, or direct award) is appropriate for the project.
+4. **Documentation**: The documents must be complete and meet the World Bank's requirements for documentation.
+
+### Post Review
+Post-review, on the other hand, is a requirement for projects that have been approved for procurement but do not require prior review. Post-review involves a review of the procurement documents",Prior review is a requirement for all World Bank-financed procurement projects. It is a process that ensures that the procurement documents are complete and meet the Bank's requirements. Post review is a requirement for projects that are financed by the International Bank for Reconstruction and Development (IBRD) and the International Development Association (IDA).,256,64

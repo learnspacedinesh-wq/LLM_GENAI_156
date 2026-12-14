@@ -1,0 +1,5 @@
+metric,base (no adapter),Adapter B
+eval response loss,3.711,2.794
+eval response perplexity,40.9,16.34
+ROUGE-L F1 vs reference,0.112,0.141
+avg answer length (words),187.5,63.7
