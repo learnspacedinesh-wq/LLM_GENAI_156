@@ -3,10 +3,10 @@
 
 | ID | Name | Roll No. | Primary ownership | Reviewer of |
 |---|---|---|---|---|
-| M1 | _<name>_ | _<roll no>_ | Part A: PDF collection, cleaning pipeline, baseline model and architecture report | B1 (grounding check of every pair) |
-| M2 | _<name>_ | _<roll no>_ | Part B1: instruction dataset generation, verification, quality gates, 80/20 split | B2 (training configuration) |
-| M3 | _<name>_ | _<roll no>_ | Part B2 + B3: QLoRA training (Adapter B), evaluation, baseline vs adapter analysis | Part C (benchmark protocol) |
-| M4 | _<name>_ | _<roll no>_ | Part C: decoding strategies, speculative decoding, NF4 quantization, cost model; environment setup | Part A (corpus statistics) |
+| M1 | Murali Kumar | 2025ab05075 | Part A: PDF collection, cleaning pipeline, baseline model and architecture report | B1 (grounding check of every pair) |
+| M2 | Panisree Nitala | 2025ab05070 | Part B1: instruction dataset generation, verification, quality gates, 80/20 split | B2 (training configuration) |
+| M3 | Dinesh | 2025aa05767 | Part B2 + B3: QLoRA training (Adapter B), evaluation, baseline vs adapter analysis | Part C (benchmark protocol) |
+| M4 | Narendra | 2025aa05615 | Part C: decoding strategies, speculative decoding, NF4 quantization, cost model; environment setup | Part A (corpus statistics) |
 
 ## Work done by each member
 **M1 — Data & baseline**
