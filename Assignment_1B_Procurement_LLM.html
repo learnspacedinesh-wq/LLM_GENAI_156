@@ -10363,6 +10363,22 @@ Eval loss rose after its minimum: the adapter starts to overfit the 48 training 
 </div>
 </div>
 </div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0d0306cb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Discussion-of-the-B3-results">Discussion of the B3 results<a class="anchor-link" href="#Discussion-of-the-B3-results">¶</a></h3><ul>
+<li><strong>Style was learned.</strong> Answers shrank from 233 to 61 tokens and now read like the training answers: short, two sentences, rule-oriented. ROUGE-L against the held-out references rose from 0.112 to 0.171, and response perplexity on the 13 unseen pairs fell by 62 % (40.9 → 15.6).</li>
+<li><strong>Facts were not reliably learned.</strong> All three prompts reword pairs that are in the training split, yet key facts only went from 0/10 to 1/10. On P1 the adapter said Rs 50,000 instead of Rs 25,000. On P2 it suggested a "restricted open tender" published in the Gazette instead of a Limited Tender Enquiry on CPPP. On P3 it invented a sole-financing rule to separate prior and post review. Those figures and terms do occur elsewhere in the corpus, so the "figures not in corpus" check did not flag them, but they are wrong for these questions. In procurement, a confident wrong threshold is the most harmful kind of error.</li>
+<li><strong>Why.</strong> Each fact appears in only one of 48 pairs, and Adapter B updates only <code>q_proj</code>/<code>v_proj</code> at r = 16. After 15 epochs the training loss was still about 1.5, so the answers were not memorised word for word. Meanwhile, eval loss was lowest at epoch 7 (2.63) and rose to 2.89 by epoch 15, so training longer would mostly overfit the wording. Our first run (5 epochs) scored 0/10 on the same check.</li>
+<li><strong>What we would change.</strong> (1) Write 3–5 paraphrased pairs for every key threshold, so each fact is seen in several forms. (2) Give the adapter more capacity, e.g. also adapt <code>o_proj</code> and the MLP projections. (3) Most importantly for production, add retrieval (RAG) over the cleaned corpus, so the model quotes the rule text instead of recalling numbers from its weights. Fine-tuning alone is good for tone and format, but it is not a dependable store of exact numeric rules.</li>
+</ul>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=94fdce9b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -12299,7 +12315,7 @@ P3: first divergence at char 40: target='terms "prior review" and "post review" 
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [39]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">row</span><span class="p">,</span> <span class="n">res</span> <span class="o">=</span> <span class="n">bench</span><span class="p">(</span><span class="s2">"Adapter B + 4-bit + Speculative"</span><span class="p">,</span> <span class="n">NF4</span><span class="p">,</span> <span class="kc">True</span><span class="p">,</span> <span class="n">adapter</span><span class="o">=</span><span class="n">ADAPTER_DIR</span><span class="p">)</span>
@@ -12323,14 +12339,123 @@ P3: first divergence at char 40: target='terms "prior review" and "post review" 
 <pre>Loading checkpoint shards:   0%|          | 0/2 [00:00&lt;?, ?it/s]</pre>
 </div>
 </div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Loading checkpoint shards:   0%|          | 0/2 [00:00&lt;?, ?it/s]</pre>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=eb6c9276">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Configuration</th>
+<th>Weights in VRAM (GB)</th>
+<th>Peak VRAM (GB)</th>
+<th>Throughput (tok/s)</th>
+<th>Avg latency / prompt (s)</th>
+<th>tokens</th>
+<th>Cost / 1M tokens (₹) @ ₹12.0/hr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>4-bit NF4 quantized</td>
+<td>3.22</td>
+<td>3.27</td>
+<td>51.45</td>
+<td>2.92</td>
+<td>1500</td>
+<td>64.79</td>
+</tr>
+<tr>
+<th>1</th>
+<td>4-bit + Speculative Decoding (Step 2)</td>
+<td>4.14</td>
+<td>4.19</td>
+<td>53.50</td>
+<td>2.80</td>
+<td>1500</td>
+<td>62.31</td>
+</tr>
+<tr>
+<th>2</th>
+<td>Adapter B + 4-bit (no spec)</td>
+<td>3.24</td>
+<td>3.28</td>
+<td>31.74</td>
+<td>1.96</td>
+<td>622</td>
+<td>105.02</td>
+</tr>
+<tr>
+<th>3</th>
+<td>Adapter B + 4-bit + Speculative</td>
+<td>4.16</td>
+<td>4.20</td>
+<td>28.83</td>
+<td>2.00</td>
+<td>578</td>
+<td>115.62</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
+<p><strong>According to GFR 2017, what is the maximum value of goods that can be bought without inviting quotations, and what must the competent authority record?</strong></p>
+<blockquote>
+<p>It is Rs 25 lakh for goods below that threshold, and for goods above it the authority must say how it checked that the lowest quotation was fair and reasonable.</p>
+</blockquote>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
+<p><strong>A central government department needs goods worth about Rs 18 lakh and has a list of registered suppliers. Which tendering method should it use and how should it proceed?</strong></p>
+<blockquote>
+<p>In this case, the department should use a written inquiry to registered suppliers, as the required amount is less than Rs 25 lakh and the list of suppliers is already known. It should publish the inquiry on the department's website and on the Trade Registration and Disputes System for Suppliers (Triss) website.</p>
+</blockquote>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
+<p><strong>What is the difference between prior review and post review in World Bank-financed procurement?</strong></p>
+<blockquote>
+<p>Prior review checks documents before they are sent to the next stage, so the borrower gets them faster. Post review checks documents after they have been sent, so the borrower has them longer. The choice is made at the start, based on the risk of the procurement.</p>
+</blockquote>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eb6c9276">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [40]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">e</span> <span class="o">=</span> <span class="n">ext</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Configuration"</span><span class="p">)</span>
@@ -12341,6 +12466,18 @@ P3: first divergence at char 40: target='terms "prior review" and "post review" 
                  <span class="o">+</span> <span class="p">(</span><span class="s2">"As expected, the speed-up is smaller with the adapter, because the un-tuned draft agrees less often with the fine-tuned target."</span> <span class="k">if</span> <span class="n">sp_ad</span> <span class="o">&lt;</span> <span class="n">sp_base</span> <span class="k">else</span>
                     <span class="s2">"The speed-up held up with the adapter, so the un-tuned draft still predicts the fine-tuned target's short answers well."</span><span class="p">)))</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
+<p><strong>Measured.</strong> Speculative speed-up on the 4-bit base: 1.04×; on the 4-bit base with Adapter B: 0.91×. Adapter B + 4-bit + spec costs ₹115.62 per 1M tokens. As expected, the speed-up is smaller with the adapter, because the un-tuned draft agrees less often with the fine-tuned target.</p>
 </div>
 </div>
 </div>
@@ -12356,12 +12493,12 @@ P3: first divergence at char 40: target='terms "prior review" and "post review" 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=c008d5f7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c008d5f7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [41]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">summ</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'''</span>
@@ -12382,6 +12519,67 @@ P3: first divergence at char 40: target='terms "prior review" and "post review" 
 <span class="s1">'''</span>
 <span class="n">display</span><span class="p">(</span><span class="n">Markdown</span><span class="p">(</span><span class="n">summ</span><span class="p">));</span> <span class="p">(</span><span class="n">OUT_DIR</span><span class="o">/</span><span class="s2">"summary.md"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">summ</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
 </pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
+<hr/>
+<h2 id="Summary-of-results--(generated-from-this-run-on-NVIDIA-L40S,-weights-in-bfloat16)">Summary of results  (generated from this run on <strong>NVIDIA L40S</strong>, weights in bfloat16)<a class="anchor-link" href="#Summary-of-results--(generated-from-this-run-on-NVIDIA-L40S,-weights-in-bfloat16)">¶</a></h2><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Key result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>10 PDFs / 1196 pages → 8 docs / 872 pages / 343,711 words; largest reduction = <strong>3_deduplication</strong> (−203 pages)</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>Qwen2.5-3B-Instruct: 3.09 B params, 36 layers, hidden 2048, vocab 151,936</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>61 pairs (48 train / 13 eval), max template share 3%, mean copy overlap 0.7%</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>Adapter B r=16 α=32 q/v · 90 steps · 0.7 min · peak VRAM 4.0 GB · final eval loss 2.888</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>perplexity 40.90 → 15.59; ROUGE-L 0.112 → 0.171; key facts 0/10 → 1/10</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>deploy <strong>Greedy</strong> — 76.6 tok/s, 0/10 key facts</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>speculative k=3: 0.84× (76.7 → 64.1 tok/s), outputs identical 0/3</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>₹/1M tokens — bf16 46.41, NF4 64.79, NF4+spec 62.31; deploy <strong>bfloat16 (Part A baseline)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Deliverables in this folder (group submission):</strong> this notebook, its HTML export, <code>instruction_dataset.jsonl</code>, <code>domain_corpus/*.txt</code>, and <code>outputs/</code> (all CSVs, plots and generated analyses).</p>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[41]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>1018</pre>
 </div>
 </div>
 </div>
@@ -12435,12 +12633,12 @@ P3: first divergence at char 40: target='terms "prior review" and "post review" 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=af78428b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=af78428b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [42]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Export this notebook (with outputs) to HTML — save the notebook first (Ctrl+S)</span>
@@ -12450,30 +12648,17 @@ P3: first divergence at char 40: target='terms "prior review" and "post review" 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=6737619a-aa22-45fb-b852-0b8c595bbe98">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=98aa7e0c-18f3-408b-8084-ca8ecadf5909">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span> 
-</pre></div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>[NbConvertApp] Converting notebook Assignment_1B_Procurement_LLM.ipynb to html
+[NbConvertApp] WARNING | Alternative text is missing on 3 image(s).
+[NbConvertApp] Writing 939374 bytes to Assignment_1B_Procurement_LLM.html
+</pre>
 </div>
 </div>
 </div>
